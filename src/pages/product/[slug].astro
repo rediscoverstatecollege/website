@@ -1,0 +1,38 @@
+---
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import { getProducts, money } from '../../lib/content';
+import { LEGACY_STORE } from '../../site';
+export function getStaticPaths() {
+  return getProducts().map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product: p } = Astro.props;
+const sizes = [...new Set(p.variations.flatMap((v) => Object.values(v.attributes)).filter(Boolean))];
+const images = [p.image, ...p.gallery].filter(Boolean);
+// TEMPORARY: checkout still happens on the WordPress store until the new shop is chosen.
+const buyUrl = `${LEGACY_STORE}/product/${p.slug}/`;
+---
+<Base title={p.title} description={p.shortDescription?.slice(0, 160)} image={p.image}>
+  <section class="section">
+    <div class="wrap product">
+      <div class="gallery">
+        {images.map((src, i) => <img src={src} alt={i === 0 ? p.title : ''} width="600" height="600" loading={i ? 'lazy' : 'eager'} />)}
+      </div>
+      <div>
+        <h1 style="margin-top:0">{p.title}</h1>
+        <p class="price">{money(p.price)}</p>
+        {p.shortDescription && <div class="prose" set:html={marked.parse(p.shortDescription)} />}
+        {sizes.length > 0 && <p><strong>Options:</strong> {sizes.join(', ').toUpperCase()}</p>}
+        <p><a class="button" href={buyUrl}>Buy now</a></p>
+        {p.description && <div class="prose" set:html={marked.parse(p.description)} />}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .product { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .gallery { display: grid; gap: 1rem; }
+  .gallery img { border-radius: var(--radius); background: var(--cream); }
+  .price { font-size: 1.5rem; font-weight: 700; color: var(--maroon); }
+  @media (max-width: 800px) { .product { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,33 @@
+---
+// Simple content pages from src/content/pages (Learn More, Contact, Concierge, etc.).
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import ConciergeForm from '../components/ConciergeForm.astro';
+import InvitationForm from '../components/InvitationForm.astro';
+import RecentPosts from '../components/RecentPosts.astro';
+import ShopCategories from '../components/ShopCategories.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const d = page.data;
+const hasInvitation = page.id === 'learn-more/invitation';
+---
+
+<Base title={d.title} description={d.description} image={d.image}>
+  <article class="section">
+    <div class="narrow prose">
+      <Content />
+      {hasInvitation && <InvitationForm />}
+    </div>
+  </article>
+  {d.form === 'concierge' && <ConciergeForm />}
+  {d.showShopCategories && <ShopCategories />}
+  {d.showRecentPosts && <RecentPosts />}
+  {d.form === 'newsletter' && <NewsletterForm heading={d.formHeading} intro={d.formIntro} />}
+</Base>

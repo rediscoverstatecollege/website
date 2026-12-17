@@ -1,0 +1,54 @@
+---
+// Blog posts live at the site root, like on WordPress: /<post-slug>/
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, formatDate, categoryUrl, tagUrl } from '../lib/content';
+import { slugify } from '../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, related: posts.filter((p) => p.id !== post.id && p.data.categories.some((c) => post.data.categories.includes(c))).slice(0, 3) } }));
+}
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+
+<Base title={d.title} description={d.description} image={d.image}>
+  <article class="section">
+    <header class="narrow post-head">
+      {d.categories[0] && <a class="eyebrow" href={categoryUrl(d.categories[0])}>{d.categories[0]}</a>}
+      <h1>{d.title}</h1>
+      <p class="meta">
+        {d.author && <>By <a href={`/author/${slugify(d.author)}/`}>{d.author}</a> · </>}
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+      </p>
+    </header>
+    <div class="narrow prose">
+      <Content />
+      {d.tags.length > 0 && (
+        <p class="tags">Tags: {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={tagUrl(t)}>{t}</a></>)}</p>
+      )}
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="section cream">
+      <div class="wrap">
+        <h2 class="center">Related Posts</h2>
+        <div class="card-grid">{related.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+  <NewsletterForm />
+</Base>
+
+<style>
+  .post-head { margin-bottom: 2rem; }
+  .post-head h1 { margin: 0.3rem 0 0.6rem; }
+  .eyebrow { text-decoration: none; }
+  .meta { color: var(--muted); font-size: 1rem; margin: 0; }
+  .tags { font-size: 0.95rem; color: var(--muted); margin-top: 2.5rem; }
+</style>

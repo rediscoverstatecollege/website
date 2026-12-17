@@ -1,0 +1,47 @@
+---
+import { NAV, INSTAGRAM_URL, RDA_URL, CONTACT_EMAIL } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <a href="/"><img src="/wp-content/uploads/2021/05/ReSC-LOGO-normal-WHT.png" alt="Rediscover State College" width="220" height="80" /></a>
+      <p class="funder">
+        A local initiative funded by the State College Borough and the State College Redevelopment Authority.
+      </p>
+      <a href={RDA_URL} class="rda"><img src="/wp-content/uploads/2023/09/RDA_logo_400.png" alt="Redevelopment Authority of the Borough of State College" width="160" height="60" /></a>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul>
+        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/newsletter/">Newsletter Sign Up</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p>
+        <a href={INSTAGRAM_URL} class="social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg>
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="wrap legal">© 2021–{year} Rediscover State College</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--maroon); color: var(--white); padding: 3.5rem 0 1.5rem; font-size: 1rem; }
+  .site-footer a { color: var(--white); }
+  .site-footer a:hover { color: var(--teal); }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
+  .funder { max-width: 34ch; opacity: 0.9; }
+  .rda img { background: var(--white); padding: 6px 10px; border-radius: 6px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 0.4rem; }
+  li a { text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; font-weight: 600; }
+  .legal { border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 2.5rem; padding-top: 1.25rem; font-size: 0.85rem; opacity: 0.8; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>

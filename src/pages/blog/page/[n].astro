@@ -1,0 +1,21 @@
+---
+import PostArchive from '../../../components/PostArchive.astro';
+import { getPosts, PER_PAGE } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const pages = Math.ceil(posts.length / PER_PAGE);
+  return Array.from({ length: pages - 1 }, (_, i) => {
+    const n = i + 2;
+    return { params: { n: String(n) }, props: { n, pages, posts: posts.slice((n - 1) * PER_PAGE, n * PER_PAGE) } };
+  });
+}
+const { n, pages, posts } = Astro.props;
+---
+<PostArchive
+  title={`Blog - Page ${n}`}
+  heading="The Blog"
+  posts={posts}
+  prev={n === 2 ? '/blog/' : `/blog/page/${n - 1}/`}
+  next={n < pages ? `/blog/page/${n + 1}/` : undefined}
+/>

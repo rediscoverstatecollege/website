@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import BuzzsproutPlayer from '../../components/BuzzsproutPlayer.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { getEpisodes } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const episodes = await getEpisodes();
+  return episodes.map((episode) => ({ params: { slug: episode.id }, props: { episode } }));
+}
+const { episode } = Astro.props;
+const { Content } = await render(episode);
+const d = episode.data;
+const md = (s?: string) => (s ? marked.parse(s) : '');
+---
+<Base title={d.title} description={d.description || d.blurb?.replace(/[*_]/g, '').slice(0, 160)} image={d.image}>
+  <article class="section">
+    <div class="narrow">
+      <p class="eyebrow">The Rediscover State College Podcast</p>
+      <h1 style="margin-top:.3rem">{d.title}</h1>
+      {d.episode && <p class="ep">{d.episode}</p>}
+      <div class="top">
+        {d.image && <img src={d.image} alt="" width="300" height="300" />}
+        <div class="prose" set:html={md(d.blurb)} />
+      </div>
+      <BuzzsproutPlayer show={d.buzzsproutShow} episode={d.buzzsproutEpisode} />
+      {d.summary && (<><h2>Description</h2><div class="prose" set:html={md(d.summary)} /></>)}
+      <div class="prose transcript"><Content /></div>
+      <p><a href="/podcast/">← All episodes</a></p>
+    </div>
+  </article>
+  <NewsletterForm />
+</Base>
+<style>
+  .ep { color: var(--muted); font-weight: 600; }
+  .top { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+  .top img { border-radius: var(--radius); }
+  .transcript { margin-top: 2rem; }
+  @media (max-width: 640px) { .top { grid-template-columns: 1fr; } }
+</style>

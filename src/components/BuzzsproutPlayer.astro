@@ -1,0 +1,13 @@
+---
+// Buzzsprout's own embed, same as on the WordPress episode pages.
+interface Props { show?: string; episode?: string }
+const { show, episode } = Astro.props;
+const id = `buzzsprout-player-${episode}`;
+---
+{show && episode && (
+  <div class="player">
+    <div id={id}></div>
+    <script is:inline src={`https://www.buzzsprout.com/${show}/episodes/${episode}.js?container_id=${id}&player=small`} type="text/javascript" charset="utf-8"></script>
+  </div>
+)}
+<style>.player { margin: 1.5rem 0; min-height: 200px; }</style>

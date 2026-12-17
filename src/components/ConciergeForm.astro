@@ -1,0 +1,30 @@
+---
+// Concierge questions. On WordPress this was an Avada form.
+// The data-netlify attribute lets Netlify collect submissions and email them to the team;
+// if the site is hosted elsewhere, point `action` at that host's form service instead.
+---
+
+<section class="section cream">
+  <div class="narrow">
+    <form name="concierge" method="post" action="/thank-you-2/" data-netlify="true" netlify-honeypot="hypot_field" class="c-form">
+      <input type="hidden" name="form-name" value="concierge" />
+      <p hidden><label>Leave this empty <input name="hypot_field" /></label></p>
+      <div class="row">
+        <label>First Name<input type="text" name="firstname" /></label>
+        <label>Last Name<input type="text" name="lastname" /></label>
+      </div>
+      <label>Email Address *<input type="email" name="email_address" required /></label>
+      <label>What can we help you with? *<textarea name="what_can_we_help_you_with" rows="6" required></textarea></label>
+      <button class="button" type="submit">Submit</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .c-form { display: grid; gap: 1rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 600; color: var(--maroon); }
+  input, textarea { font: inherit; padding: 0.8rem 1rem; border: 1px solid #c9c2ad; border-radius: 8px; background: var(--white); }
+  button { justify-self: start; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+</style>

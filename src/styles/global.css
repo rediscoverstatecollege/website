@@ -1,0 +1,115 @@
+/* Brand colors taken from the WordPress site's Avada settings. */
+:root {
+  --maroon: #660a24;
+  --maroon-90: rgba(102, 10, 36, 0.9);
+  --teal: #98d9d9;
+  --cream: #ede6d1;
+  --orange: #ff914d;
+  --orange-dark: #cc743e;
+  --ink: #212934;
+  --muted: #5b6270;
+  --white: #ffffff;
+  --line: #e2e2e2;
+
+  /* The live site uses New Spirit (headings) and Brandon Grotesque (body), which are
+     licensed fonts. These free stand-ins are close; swap them if the licences carry over. */
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --wrap: 1180px;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+}
+
+img, iframe { max-width: 100%; }
+img { height: auto; display: block; }
+
+a { color: var(--maroon); }
+a:hover { color: var(--orange-dark); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--maroon);
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 1.6em 0 0.5em;
+}
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 780px; margin: 0 auto; padding: 0 1.25rem; }
+
+.button,
+button.button {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.8em 1.6em;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.button:hover { background: var(--maroon); color: var(--white); }
+.button.secondary { background: var(--maroon); }
+.button.secondary:hover { background: var(--orange); }
+
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section.cream { background: var(--cream); }
+.section.teal { background: var(--teal); }
+.section.maroon { background: var(--maroon); color: var(--white); }
+.section.maroon h1, .section.maroon h2, .section.maroon h3 { color: var(--white); }
+.section > .wrap > :first-child, .section > .narrow > :first-child { margin-top: 0; }
+.center { text-align: center; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+}
+
+/* Long-form content: posts, podcast transcripts, simple pages. */
+.prose > :first-child { margin-top: 0; }
+.prose img { margin: 1.5rem auto; border-radius: 4px; }
+.prose p:has(> img:only-child) img { margin: 1.5rem auto; }
+.prose iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 1.5rem 0; }
+.prose blockquote { border-left: 4px solid var(--teal); margin: 1.5rem 0; padding: 0.25rem 1.25rem; color: var(--muted); }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose .button { margin: 0.5rem 0; }
+
+.card-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); background: var(--cream); }
+.card h3 { font-size: 1.3rem; margin: 0.9rem 0 0.35rem; }
+.card:hover h3 { color: var(--orange-dark); }
+.card .meta { font-size: 0.9rem; color: var(--muted); }
+
+.pagination { display: flex; justify-content: center; gap: 1rem; margin-top: 3rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--white); padding: 0.5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; }

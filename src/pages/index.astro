@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import RecentPosts from '../components/RecentPosts.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { INSTAGRAM_URL } from '../site';
+
+const reasons = [
+  {
+    title: 'Kids bike to school here.',
+    text: 'about schools and how State College puts “family friendly” center stage.',
+    link: '/learn-more/#schools',
+    linkText: 'Learn more',
+    image: '/wp-content/uploads/2022/03/circle-image-1.jpg',
+  },
+  {
+    title: 'The woods (and streams) are only minutes away.',
+    text: 'Whether you’re into forest bathing or mountain biking you’ll want to',
+    link: '/learn-more/#outdoors',
+    linkText: 'read more',
+    after: '.',
+    image: '/wp-content/uploads/2022/03/circle-image-2.jpg',
+  },
+  {
+    title: 'You can walk from coffee to coworking to date night.',
+    text: 'living near an energetic downtown that’s charming foodies and entrepreneurs, families and neighbors.',
+    link: '/learn-more/#downtown',
+    linkText: 'Picture yourself',
+    image: '/wp-content/uploads/2022/03/circle-image-3.jpg',
+  },
+];
+
+const press = [
+  {
+    image: '/wp-content/uploads/2022/03/storyPhoto-forbes-3.jpg',
+    html: 'State College Ranks No. 8 on <em>Forbes</em>’ 2021 List of the 50 Best College Towns In America',
+    href: 'https://www.bestcollegereviews.org/50-best-college-towns-america/',
+  },
+  {
+    image: '/wp-content/uploads/2021/05/storyPhoto-wsj.jpg',
+    html: '<em>Wall Street Journal</em> and Realtor.com List State College as One of the Hottest Emerging Housing Markets',
+  },
+  {
+    image: '/wp-content/uploads/2021/05/storyPhoto-entrepr.jpg',
+    html: '<em>Entrepreneur</em> names State College one of the 15 Best U.S. Cities for Entrepreneurs to Live and Launch',
+    href: 'https://entm.ag/2a9Ge4n',
+  },
+  {
+    image: '/wp-content/uploads/2021/05/storyPhoto-livability-1.jpg',
+    html: 'Livability Names State College in 10 Best Places to Raise a Family',
+  },
+];
+---
+
+<Base
+  title="Rediscover State College"
+  bareTitle
+  description="Rethink. Relocate. Rediscover. State College, Pennsylvania, is a small town focused on community — with all the benefits of having a world-class university adjacent to our walkable downtown and prime outdoor recreation."
+  image="/wp-content/uploads/2022/04/collage-new-2d.jpg"
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Rethink. Relocate. Rediscover.</h1>
+        <p>
+          State College, Pennsylvania, is a small town focused on community — with all the benefits of having a world-class
+          university adjacent to our walkable downtown and prime outdoor recreation.
+        </p>
+        <p>Let us show you what life is like here.</p>
+        <a class="button" href="#explore">Let's Explore!</a>
+      </div>
+      <img src="/wp-content/uploads/2022/04/collage-new-2d.jpg" alt="Scenes from life in State College" width="700" height="700" />
+    </div>
+  </section>
+
+  <section class="section cream" id="explore">
+    <div class="wrap">
+      <h2 class="center">A few reasons why people have recently made the move ...</h2>
+      <div class="reasons">
+        {
+          reasons.map((r) => (
+            <div class="reason">
+              <img src={r.image} alt="" width="240" height="240" loading="lazy" />
+              <h3>{r.title}</h3>
+              <p>
+                {r.linkText === 'read more' ? (
+                  <>
+                    {r.text} <a href={r.link}>{r.linkText}</a>
+                    {r.after}
+                  </>
+                ) : (
+                  <>
+                    <a href={r.link}>{r.linkText}</a> {r.text}
+                  </>
+                )}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <RecentPosts />
+
+  <section class="section teal">
+    <div class="wrap">
+      <h2 class="center">Don't just take our word for it.</h2>
+      <p class="center">State College is popping up on people's radar — and for good reason.</p>
+      <div class="press">
+        {
+          press.map((p) => {
+            const inner = (
+              <>
+                <img src={p.image} alt="" width="400" height="260" loading="lazy" />
+                <p set:html={p.html} />
+              </>
+            );
+            return p.href ? <a class="press-item" href={p.href}>{inner}</a> : <div class="press-item">{inner}</div>;
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center">
+      <h2>Since you've been gone</h2>
+      <h4 class="since">State College may be small, but it’s definitely not sleepy. Here’s some of the cool stuff that’s been happening recently.</h4>
+      <!-- The WordPress site used the Instagram Feed Pro plugin here. -->
+      <p><a class="button secondary" href={INSTAGRAM_URL}>Follow on Instagram</a></p>
+    </div>
+  </section>
+
+  <section class="section maroon invitation">
+    <div class="narrow center">
+      <p class="lead">Life in State College is an invitation to…</p>
+      <p>Become a member of a small-town community, where roots have a chance to sink deep.</p>
+      <p>Downshift into a routine that feels meaningful and settled.</p>
+      <p>Redefine the life you really want—in an environment that offers the time, space, and support to go out and build it.</p>
+    </div>
+  </section>
+
+  <NewsletterForm />
+</Base>
+
+<style>
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 { margin-top: 0; }
+  .hero img { border-radius: var(--radius); }
+  .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.5rem; text-align: center; }
+  .reason img { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; margin: 0 auto; }
+  .reason h3 { font-size: 1.35rem; }
+  .press { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .press-item { background: var(--white); border-radius: var(--radius); overflow: hidden; color: var(--ink); text-decoration: none; }
+  .press-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .press-item p { padding: 1rem 1.1rem 1.25rem; margin: 0; font-size: 1rem; }
+  a.press-item:hover p { color: var(--maroon); }
+  .since { color: var(--ink); font-family: var(--font-body); font-weight: 400; max-width: 50ch; margin: 0 auto 1.5rem; }
+  .invitation p { font-size: 1.25rem; }
+  .invitation .lead { font-family: var(--font-heading); font-size: 2rem; }
+  @media (max-width: 900px) {
+    .hero-grid, .reasons { grid-template-columns: 1fr; }
+    .press { grid-template-columns: 1fr 1fr; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SHOP_CATEGORIES } from '../../site';
+import { getProducts } from '../../lib/content';
+export function getStaticPaths() {
+  return SHOP_CATEGORIES.map((c) => ({ params: { group: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const products = getProducts(cat.slug);
+---
+<Base title={cat.label}>
+  <section class="section">
+    <div class="wrap">
+      <h1 class="center" style="margin-top:0">{cat.label}</h1>
+      <div class="card-grid">{products.map((p) => <ProductCard product={p} />)}</div>
+    </div>
+  </section>
+</Base>

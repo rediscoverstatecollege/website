@@ -1,0 +1,43 @@
+---
+// Posts straight to the same Mailchimp audience the WordPress forms used.
+import { MAILCHIMP, CONTACT_EMAIL } from '../site';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+const {
+  heading = "What's it like to live here, beyond football and Penn State?",
+  intro = "Sign up below for our newsletter and we'll help you envision what it could look like to call State College home.",
+} = Astro.props;
+const action = `${MAILCHIMP.action}?u=${MAILCHIMP.u}&id=${MAILCHIMP.id}`;
+---
+
+<section class="section teal newsletter">
+  <div class="narrow center">
+    {heading && <h2>{heading}</h2>}
+    {intro && <p>{intro}</p>}
+    <form action={action} method="post" target="_blank" class="nl-form">
+      <label><span class="sr-only">First Name</span><input type="text" name="FNAME" placeholder="First Name" required /></label>
+      <label><span class="sr-only">Last Name (optional)</span><input type="text" name="LNAME" placeholder="Last Name (optional)" /></label>
+      <label class="wide"><span class="sr-only">Email</span><input type="email" name="EMAIL" placeholder="Email" required /></label>
+      <!-- Mailchimp's bot trap: real people leave this empty. -->
+      <div aria-hidden="true" style="position:absolute;left:-5000px;">
+        <input type="text" name={`b_${MAILCHIMP.u}_${MAILCHIMP.id}`} tabindex="-1" value="" />
+      </div>
+      <button class="button secondary wide" type="submit">Sign Me Up!</button>
+    </form>
+    <p class="small">You'll get a confirmation from {CONTACT_EMAIL}.</p>
+  </div>
+</section>
+
+<style>
+  .nl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
+  .nl-form .wide { grid-column: 1 / -1; }
+  .nl-form input {
+    width: 100%; font: inherit; padding: 0.85rem 1rem; border: 2px solid var(--white); border-radius: 8px; background: var(--white);
+  }
+  .nl-form input:focus { outline: none; border-color: var(--maroon); }
+  .small { font-size: 0.9rem; margin-top: 1rem; }
+  @media (max-width: 600px) { .nl-form { grid-template-columns: 1fr; } }
+</style>

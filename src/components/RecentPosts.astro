@@ -1,0 +1,14 @@
+---
+import PostCard from './PostCard.astro';
+import { getPosts } from '../lib/content';
+interface Props { heading?: string; count?: number }
+const { heading = 'From the Blog', count = 3 } = Astro.props;
+const posts = (await getPosts()).slice(0, count);
+---
+<section class="section">
+  <div class="wrap">
+    <h2 class="center">{heading}</h2>
+    <div class="card-grid">{posts.map((p) => <PostCard post={p} />)}</div>
+    <p class="center" style="margin-top:2rem"><a class="button" href="/blog/">More from the blog</a></p>
+  </div>
+</section>

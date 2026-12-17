@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { SHOP_CATEGORIES } from '../../site';
+import { getProducts } from '../../lib/content';
+const featured = getProducts().filter((p) => p.categories.some((c) => c.startsWith('New'))).slice(0, 4);
+---
+<Base title="Shop" description="Shop for your favorite Rediscover State College gear! Show off your State College, Pennsylvania pride with shirts and accessories for the whole family." image="/wp-content/uploads/2025/01/Collage-1-web.jpg">
+  <section class="section">
+    <div class="wrap center">
+      <h1 style="margin-top:0">shop your townie pride*</h1>
+      <p>*blue and white optional</p>
+      <img src="/wp-content/uploads/2025/01/Collage-1-web.jpg" alt="Rediscover State College merch" style="margin:2rem auto;border-radius:var(--radius)" width="1200" height="600" />
+    </div>
+  </section>
+  {featured.length > 0 && (
+    <section class="section cream"><div class="wrap"><h2 class="center">New Arrivals</h2><div class="card-grid">{featured.map((p) => <ProductCard product={p} />)}</div></div></section>
+  )}
+  <section class="section">
+    <div class="wrap card-grid">
+      {SHOP_CATEGORIES.map((c) => (
+        <a class="card" href={`/shop/${c.slug}/`}><img src={c.image} alt="" loading="lazy" width="600" height="450" /><h2 class="center" style="margin-top:1rem">{c.label.split(' ')[0].toLowerCase()}</h2></a>
+      ))}
+    </div>
+  </section>
+  <NewsletterForm />
+</Base>

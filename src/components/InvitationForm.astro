@@ -1,0 +1,24 @@
+---
+// Mailchimp "private invitation" form from the WordPress Invitation page.
+// The REFERRER field and the 4217201 tag trigger the invitation automation in Mailchimp.
+import { MAILCHIMP } from '../site';
+const action = `${MAILCHIMP.action}?u=${MAILCHIMP.u}&id=${MAILCHIMP.id}&f_id=00f675ebf0`;
+---
+<form action={action} method="post" target="_blank" class="inv-form">
+  <p class="req"><span>*</span> indicates required</p>
+  <label>Your Name <span>*</span><input type="text" name="REFERRER" required /><small>so they know who the invitation is from!</small></label>
+  <label>Their First Name <span>*</span><input type="text" name="FNAME" required /><small>so we can address their private invitation!</small></label>
+  <label>Their Email Address <span>*</span><input type="email" name="EMAIL" required /><small>so we can deliver their private invitation!</small></label>
+  <input type="hidden" name="tags" value="4217201" />
+  <div aria-hidden="true" style="position:absolute;left:-5000px;"><input type="text" name={`b_${MAILCHIMP.u}_${MAILCHIMP.id}`} tabindex="-1" value="" /></div>
+  <button class="button" type="submit">Subscribe</button>
+</form>
+<style>
+  .inv-form { display: grid; gap: 1rem; background: var(--cream); padding: 2rem; border-radius: var(--radius); margin: 2rem 0; }
+  label { display: grid; gap: 0.3rem; font-weight: 600; color: var(--maroon); }
+  label span, .req span { color: var(--orange-dark); }
+  input { font: inherit; padding: 0.8rem 1rem; border: 1px solid #c9c2ad; border-radius: 8px; }
+  small { font-weight: 400; color: var(--muted); }
+  .req { margin: 0; font-size: 0.9rem; }
+  button { justify-self: start; }
+</style>

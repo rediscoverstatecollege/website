@@ -1,0 +1,21 @@
+---
+import PostArchive from '../../components/PostArchive.astro';
+import { getPosts } from '../../lib/content';
+import { slugify } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const groups = new Map<string, { name: string; posts: typeof posts }>();
+  for (const p of posts) {
+    const names = ([] as string[]).concat((p.data as any).author ?? []);
+    for (const name of names) {
+      const key = slugify(name);
+      if (!groups.has(key)) groups.set(key, { name, posts: [] });
+      groups.get(key)!.posts.push(p);
+    }
+  }
+  return [...groups].map(([slug, g]) => ({ params: { slug }, props: g }));
+}
+const { name, posts } = Astro.props;
+---
+<PostArchive title={name} heading={name} posts={posts} />

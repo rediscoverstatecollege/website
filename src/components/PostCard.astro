@@ -1,0 +1,10 @@
+---
+import { postUrl, formatDate, type Post } from '../lib/content';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<a class="card" href={postUrl(post)}>
+  {post.data.image ? <img src={post.data.image} alt="" loading="lazy" width="600" height="450" /> : <img src="/wp-content/uploads/2022/04/collage-new-2d.jpg" alt="" loading="lazy" width="600" height="450" />}
+  <h3>{post.data.title}</h3>
+  <span class="meta">{formatDate(post.data.date)}</span>
+</a>

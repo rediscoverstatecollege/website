@@ -1,0 +1,10 @@
+---
+import { productUrl, money, type Product } from '../lib/content';
+interface Props { product: Product }
+const { product } = Astro.props;
+---
+<a class="card" href={productUrl(product)}>
+  <img src={product.image} alt="" loading="lazy" width="600" height="600" style="aspect-ratio:1" />
+  <h3>{product.title}</h3>
+  <span class="meta">{money(product.price)}</span>
+</a>

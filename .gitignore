@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+# WordPress exports contain customer orders and form entries. Never commit them.
+*.WordPress.*.xml
+wordpress-export/

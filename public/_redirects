@@ -1,0 +1,36 @@
+# Redirects for old WordPress addresses (Netlify / Cloudflare Pages format).
+# Old post slugs that WordPress remembered:
+/did-you-know-3/ /class-of-2000-scasd-alumna-kendra-westerhaus-was-a-contestant-on-jeopardy/ 301
+/did-you-know-4/ /waupelani-drive-in-state-college-and-bald-eagle-state-park-are-named-after-the-same-persondid-you-know-4/ 301
+/did-you-know-6/ /state-college-has-a-walking-tour-of-sears-homes/ 301
+/did-you-know-trees/ /state-college-has-been-regularly-recognized-by-the-national-arbor-day-foundation/ 301
+/did-you-know-nasa/ /mission-operations-for-the-neil-gehrels-swift-observatory-is-located-in-state-college/ 301
+/did-you-know-tree/ /the-2017-rockefeller-center-christmas-tree-was-a-norway-spruce-from-state-college/ 301
+/hannah-morris/ /meet-hannah-morris/ 301
+/did-you-know-ice-cream/ /ben-jerry-learned-to-make-ice-cream-through-penn-state/ 301
+/did-you-know-mlkjr/ /martin-luther-king-jr-addressed-a-crowd-at-rec-hall-in-1965/ 301
+/did-you-know-5/ /a-250-foot-topless-crane-is-part-of-the-construction-at-mount-nittany-medical-center/ 301
+/did-you-know-highliands/ /the-highlands-neighborhood-has-a-blog/ 301
+/state-college-lately-cloned/ /state-college-lately-2/ 301
+/did-you-know-name/ /state-college-is-our-name-because-28-people-said-so-in-1896/ 301
+/did-you-know-birding-cup/ /shavers-creek-environmental-center-hosts-an-annual-24-hour-birding-cup-fundraiser/ 301
+/product/holmes-foster-t/ /product/holmes-foster-kids-t/ 301
+/product/unisex-t-shirt-2/ /product/unathletic-club-adult-t/ 301
+/product/unisex-t-shirt-3/ /product/every-mountain-adult-t/ 301
+/product/holmes-foster-kids-tee/ /product/holmes-foster-adult-tee/ 301
+/product/unstructured-terry-cloth-bucket-hat/ /product/super-local-bucket-hat/ 301
+/podcast_episode/season-1-trailer-people-with-the-coolest-jobs-in-state-college/ /podcast_episode/people-with-the-coolest-jobs-in-state-college/ 301
+
+# Old shop category links used on the WordPress shop page
+/adult-clothing/ /shop/adult-clothing/ 301
+/kids-clothing/ /shop/kids-clothing/ 301
+
+# WordPress feeds
+/feed/ /blog/ 301
+/podcast_episode/ /podcast/ 301
+/product/ /shop/ 301
+
+# TEMPORARY (preview only): images not yet copied into public/wp-content/uploads load from
+# the WordPress site. Netlify only applies this when the file is missing here.
+# REMOVE THIS LINE before the domain switches to the new site, or images will loop.
+/wp-content/uploads/* https://www.rediscoverstatecollege.com/wp-content/uploads/:splat 302

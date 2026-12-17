@@ -1,0 +1,120 @@
+---
+import { NAV } from '../site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Rediscover State College home">
+      <img src="/wp-content/uploads/2022/03/ReDiscoverSC_altlogo4-400x111-1.png" alt="Rediscover State College" width="200" height="56" />
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle Navigation</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li class:list={[{ 'has-children': item.children, active: isActive(item.href) }]}>
+              <a href={item.href}>{item.label}</a>
+              {item.children && (
+                <ul class="submenu">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href}>{c.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="button newsletter-link" href="/newsletter/">Newsletter Sign Up</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; }
+  .logo img { width: 200px; height: auto; }
+  .nav { display: flex; align-items: center; gap: 1.5rem; }
+  .nav > ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; }
+  .nav li { position: relative; }
+  .nav a:not(.button) {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.95rem;
+    color: var(--maroon);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    display: block;
+  }
+  .nav a:not(.button):hover, .nav li.active > a { color: var(--orange-dark); }
+  .submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    position: absolute;
+    left: -1rem;
+    top: 100%;
+    min-width: 220px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-top: 3px solid var(--orange);
+    display: none;
+  }
+  .submenu a:not(.button) { padding: 0.55rem 1rem; text-transform: none; letter-spacing: 0; }
+  .has-children:hover .submenu, .has-children:focus-within .submenu { display: block; }
+  .newsletter-link { font-size: 0.85rem; padding: 0.7em 1.2em; }
+
+  .menu-toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .bars, .bars::before, .bars::after {
+    display: block; width: 26px; height: 3px; background: var(--maroon); border-radius: 2px; position: relative; content: '';
+  }
+  .bars::before { position: absolute; top: -8px; }
+  .bars::after { position: absolute; top: 8px; }
+
+  @media (max-width: 1000px) {
+    .menu-toggle { display: block; }
+    .nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1rem 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav.open { display: flex; }
+    .nav > ul { flex-direction: column; gap: 0; }
+    .submenu { display: block; position: static; box-shadow: none; border: 0; padding: 0 0 0 1rem; }
+    .newsletter-link { align-self: flex-start; }
+  }
+</style>

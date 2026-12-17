@@ -1,0 +1,16 @@
+---
+import { SHOP_CATEGORIES } from '../site';
+---
+<section class="section cream">
+  <div class="wrap">
+    <h2 class="center">Shop our Merch</h2>
+    <div class="card-grid">
+      {SHOP_CATEGORIES.map((c) => (
+        <a class="card" href={`/shop/${c.slug}/`}>
+          <img src={c.image} alt="" loading="lazy" width="600" height="450" />
+          <h3 class="center">{c.label}</h3>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

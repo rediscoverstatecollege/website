@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { getEpisodes, episodeUrl } from '../../lib/content';
+
+const episodes = await getEpisodes();
+const season = (n: number) => episodes.filter((e) => (e.data.episode || '').startsWith(`Season ${n}`));
+const seasons = [
+  {
+    n: 3,
+    title: 'Season 3: Finding Your Footing in State College with Local Icons',
+    intro: "In Season 3 of The Rediscover State College Podcast, we’re sitting down with local icons who moved here and built something special. They share their struggles when they first arrived, how they found their footing, and what ultimately helped them succeed.",
+  },
+  { n: 2, title: 'Season 2: The Great Outdoors' },
+  { n: 1, title: 'Season 1: Locals with the Coolest Jobs' },
+];
+---
+<Base title="Podcast" description="On The Rediscover State College Podcast, we talk to locals about how they were able to find their happy place in Happy Valley." image="/wp-content/uploads/2023/08/ReSC-podcast-logo.jpg">
+  <section class="section">
+    <div class="wrap intro">
+      <div>
+        <h1>The Rediscover State College Podcast</h1>
+        <p>Welcome to the Rediscover State College Podcast. On this show, we talk to locals about how they were able to find their happy place in Happy Valley.</p>
+        <p>We can't wait to give you a glimpse into the communities that make State College so special - listen to the trailer to learn more!</p>
+      </div>
+      <img src="/wp-content/uploads/2023/08/ReSC-podcast-logo.jpg" alt="The Rediscover State College Podcast" width="500" height="500" />
+    </div>
+  </section>
+  {seasons.map((s, i) => (
+    <section class:list={['section', { cream: i % 2 === 0 }]}>
+      <div class="wrap">
+        <h2>{s.title}</h2>
+        {s.intro && <p class="season-intro">{s.intro}</p>}
+        <div class="card-grid">
+          {season(s.n).map((e) => (
+            <a class="card" href={episodeUrl(e)}>
+              <img src={e.data.image} alt="" loading="lazy" width="500" height="500" style="aspect-ratio:1" />
+              <span class="meta">{e.data.episode}</span>
+              <h3>{e.data.title}</h3>
+              <span class="button" style="align-self:flex-start;margin-top:.5rem">Listen Now!</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <NewsletterForm />
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: center; }
+  .intro h1 { margin-top: 0; }
+  .intro img { border-radius: var(--radius); }
+  .season-intro { max-width: 70ch; }
+  @media (max-width: 800px) { .intro { grid-template-columns: 1fr; } }
+</style>

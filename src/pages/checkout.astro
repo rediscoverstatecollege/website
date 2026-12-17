@@ -1,0 +1,13 @@
+---
+// The cart, checkout and account pages belonged to WooCommerce. Until the new shop
+// is chosen, send visitors to the WordPress store.
+import Base from '../layouts/Base.astro';
+import { LEGACY_STORE } from '../site';
+---
+<Base title="Shop">
+  <section class="section"><div class="narrow center">
+    <h1 style="margin-top:0">Shop</h1>
+    <p>Our store is moving. In the meantime, you can browse and check out on our current shop.</p>
+    <p><a class="button" href={`${LEGACY_STORE}/checkout/`}>Go to the shop</a></p>
+  </div></section>
+</Base>

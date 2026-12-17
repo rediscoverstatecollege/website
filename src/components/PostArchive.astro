@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import type { Post } from '../lib/content';
+
+interface Props { title: string; heading?: string; description?: string; image?: string; posts: Post[]; prev?: string; next?: string }
+const { title, heading, description, image, posts, prev, next } = Astro.props;
+---
+<Base title={title} description={description} image={image}>
+  <section class="section">
+    <div class="wrap">
+      {heading && <h1 class="center" style="margin-top:0">{heading}</h1>}
+      <div class="card-grid">{posts.map((p) => <PostCard post={p} />)}</div>
+      <Pagination prev={prev} next={next} />
+    </div>
+  </section>
+  <NewsletterForm />
+</Base>
